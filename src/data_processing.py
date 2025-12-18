@@ -16,8 +16,7 @@ weekly = pd.read_csv("../Data/12.17.2025/weekly_surveys.csv")
 ##########
 # Demographcis processing
 ##########
-
-######### Convert to wide
+### Convert to wide
 # get data from each visit individually
 visit1 = demog[demog['redcap_event_name'] == 'initial_visit_arm_1'].copy()
 visit2 = demog[demog['redcap_event_name'] == 'symptom_resolution_arm_1'].copy()
@@ -67,6 +66,8 @@ for col in important_cols:
 
 ### concerning cols/values:
 # 
+
+# address concerning values
 
 ### Final demog
 final_demog = demog.copy()
@@ -200,7 +201,7 @@ resolution_date = weekly.merge(
 weekly = resolution_date[
     (resolution_date['weekly_date'] <= 
     (resolution_date['sx_resolution_date'] + pd.Timedelta(days=7))) |
-    (resolution_date['weekly_date'].isna())
+    (resolution_date['sx_resolution_date'].isna())
 ]
 
 weekly = weekly.drop(columns=['sx_resolution_date'])
@@ -248,11 +249,26 @@ activ = activ.merge(
 activ.loc[activ['bool'] == False, activ.loc[:, 'TotalSteps':'bool'].columns[:-1]] = np.nan
 
 ### fix record_id col to match demog naming
+activ_ids = set(activ['record_id'].unique())
+demog_ids = set(demog['record_id'].unique())
 
+only_in_activ = activ_ids - demog_ids
+only_in_demog = demog_ids - activ_ids
+in_both = activ_ids & demog_ids
 
+print(f"IDs only in activ: {len(only_in_activ)}")
+print(f"IDs only in demog: {len(only_in_demog)}")
+print(f"IDs in both: {len(in_both)}")
 
+# make map
+id_mapping = {
+    'activ_id_format_1': 'demog_id_format_1',
+    'activ_id_format_2': 'demog_id_format_2',
+}
 
-
+# use map
+activ['record_id'] = activ['record_id'].replace(id_mapping)
+wear['record_id'] = wear['record_id'].replace(id_mapping)
 
 ### cut down to just days still symptomatic
 # but need minimum of 10 days, but max of 28
@@ -342,49 +358,55 @@ def get_icc(data, var, icc, day_range):
 
 ### decision time
 # use functions
+get_icc(data=activ, var='mvpa', icc=0.7, day_range=28)
+
 activ_3of7 = compliance(data=activ, days_threshold=3)
 activ_4of7 = compliance(data=activ, days_threshold=4)
-subj_to_keep_icc = compliance(data=activ, days_threshold='')
+activ_icc  = compliance(data=activ, days_threshold='')
 
-print(len(activ_3of7), len(activ_4of7), len(subj_to_keep_icc))
-
-### select filtering method:
-# filter the data down
-activ = activ if activ['record_id'].isin(subj_to_keep4)
+print(len(activ_3of7['record_id'].nunique()))
+print(len(activ_4of7['record_id'].nunique()))
+print(len(activ_icc ['record_id'].nunique()))
 
 ### convert to wide 
+activ_4of7 = activ_4of7.sort_values(['record_id', 'date'])
+activ_4of7['day_num'] = activ_4of7.groupby('record_id').cumcount() + 1
+activ_wide = activ_4of7.pivot(
+    index='record_id',
+    columns='day_num',
+    values=activ_4of7.columns.drop(['record_id', 'day_num']).tolist()
+)
+# fix column names
+activ_wide.columns = [f'{col}_day{day}' for col, day in activ_wide.columns]
+activ_wide = activ_wide.reset_index()
 
 ### add mean mvpa col for timeframe
+vars_to_average = [
+    'TotalSteps', 'VeryActiveMinutes', 'FairlyActiveMinutes',
+    'LightlyActiveMinutes', 'SedentaryMinutes', 'mvpa']
+for var in vars_to_average:
+    var_cols = [col for col in activ_wide.columns if col.startswith(f'{var}_day')]
+    activ_wide[f'{var}_mean'] = activ_wide[var_cols].mean(axis=1)
+
+### check outliers in mean vals
+mean_vars = [f'{var}_mean' for var in vars_to_average]
+for var in mean_vars:
+    sns.histplot(data=activ_wide, x=var, kde=True)
+    plt.xlabel({var})
+    plt.show()
 
 ### final fitbit data
-
-
+final_activ = activ_wide
 
 ###########
 # Combine data into one: fitbit, blood, demog, weekly
 # Using:
-# LOQ & 4-day
+# ADD PARAMS USED HERE!!
 ###########
+# Merge all dataframes together
+final = final_demog.merge(final_activ, on='record_id', how='outer')
+final = final.merge(final_weekly, on='record_id', how='outer')
+final = final.merge(final_blood, on='record_id', how='outer')
 
-
-
-
-
-
-
-
-
-
-
-"""
-
-3. Weekly surveys:
-- Combine feelings and why not columns
-- convert from long to wide
-4. Combine datasets based on ```record_id```:
-    - demographics
-    - blood_assay
-    - weekly_surveys
-
-
-"""
+# save as csv 
+final.to_csv("../Data/12.17.2025/final_dataset.csv")
