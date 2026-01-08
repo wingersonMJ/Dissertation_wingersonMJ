@@ -28,6 +28,7 @@ May - July, 2026
 | ------------------------------------------------------------- | :--------: |
 | How to address high values for sx_resolution time?            |            |
 | Blood Outliers: Log transform, Windsorize, or LOQ Limiter?    |            |
+|      Check for batch effect, time effects, etc.               |            |
 | Weekly surveys: +7 days from sx_resolution?                   |            |
 | Adjusting MVPA vlaues - divide by 10 early so its all x10?    |            |
 | Fitbit Compliance:                                            |            |
