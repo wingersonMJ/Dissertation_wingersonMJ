@@ -58,6 +58,7 @@ May - July, 2026
 | Task                                                          | Completed? |
 | ------------------------------------------------------------- | :--------: |
 | Use MRI (~10) and/or MSK (~25) subjects for Aim 1 as well?    |            |
+| Run with just these subjects? Or still wait to 1/31?          |            |
 | How to address high values for sx_resolution time?            |            |
 | Blood Outliers: Log transform, Windsorize, or LOQ Limiter?    |            |
 |      Check for batch effect, time effects, etc.               |            |
