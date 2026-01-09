@@ -13,19 +13,51 @@ May - July, 2026
 #### Tracking of final study participants:
 | Task                                                          | Completed? |
 | ------------------------------------------------------------- | :--------: |
-| CHCOEx_083 - Visit 2                                          |            |
-| CHCOEx_083 - Visit 3                                          |            |
-| CHCOEx_084 - Visit 3                                          |            |
-| CHCOEx_085 - Visit 3                                          |            |
-| CHCOEx_086 - Visit 3                                          |            |
-| CHCOEx_087 - Visit 3                                          |            |
-| CHCOEx_088 - Visit 3                                          |            |
-| CHCOEx_089 - Visit 2                                          |            |
-| CHCOEx_089 - Visit 3                                          |            |
+| CHCOEx_083 - Visit 3 (this week)                              | Y          |
+| CHCOEx_085 - Visit 3 (at 56-days post-v3)                     |            |
+| CHCOEx_086 - Visit 3 (around 2/5)                             |            |
+| CHCOEx_087 - Visit 3 (around 1/15)                            |            |
+| CHCOEx_088 - Visit 3 (around 1/15)                            |            |
+| CHCOEx_089 - Visit 2 (this week)                              | Y          |
+| CHCOEx_089 - Visit 3 (around 3/11)                            |            |
+| bch_058 - Visit 3 (at 56-days)                                |            |
+| bch_059 - Visit 3 (around 2/4)                                |            |
+|                                                               |            |
+| Add to Fitabase:                                              |            |
+|     bch_024 - Logged-in on BCH_015 account                    | Y          |
+|     bch_025 - Lost to f/u                                     | Y          |
+|     bch_028 - Lost to f/u                                     | Y          |
+|     bch_032 - Lost to f/u                                     | Y          |
+|     bch_036 - Entered!                                        | Y          |
+|     bch_048 - Lost to f/u                                     | Y          |
+|     bch_055 - Entered!                                        | Y          |
+|     bch_058 - Entered!                                        | Y          |
+|     bch_059 - No account                                      | Y          |
+|     CHCOEx_003 - No fitbit data                               | Y          |
+|     CHCOEx_004 - Participant changed password                 | Y          |
+|     CHCOEx_012 - Lost to f/u                                  | Y          |
+|     CHCOEx_022 - Lost to f/u                                  | Y          |
+|     CHCOEx_024 - Lost to f/u                                  | Y          |
+|     CHCOEx_028 - Sustained second conc. before RTP (exclude)  | Y          |
+|     CHCOEx_030 - Lost to f/u                                  | Y          |
+|     CHCOEx_032 - Entered!                                     | Y          |
+|     CHCOEx_034 - Participant changed password                 | Y          |
+|     CHCOEx_040 - No fitbit data                               | Y          |
+|     CHCOEx_043 - Entered!                                     | Y          |
+|     CHCOEx_044 - No fitbit data                               | Y          |
+|     CHCOEx_048 - Lost to f/u                                  | Y          |
+|     CHCOEx_050 - No fitbit data                               | Y          |
+|     CHCOEx_053 - Lost to f/u                                  | Y          |
+|     CHCOEx_057 - Lost to f/u                                  | Y          |
+|     CHCOEx_058 - Lost to f/u                                  | Y          |
+|     CHCOEx_066 - Lost to f/u                                  | Y          |
+|     CHCOEx_073 - Lost to f/u                                  | Y          |
+|     CHCOEx_089                                                |            |
 
 #### Data decisions to make:
 | Task                                                          | Completed? |
 | ------------------------------------------------------------- | :--------: |
+| Use MRI (~10) and/or MSK (~25) subjects for Aim 1 as well?    |            |
 | How to address high values for sx_resolution time?            |            |
 | Blood Outliers: Log transform, Windsorize, or LOQ Limiter?    |            |
 |      Check for batch effect, time effects, etc.               |            |
@@ -126,7 +158,7 @@ May - July, 2026
 #### Paperwork/Deadlines:
 | Task                                                          | Completed? |
 | ------------------------------------------------------------- | :--------: |
-| TBD                                                           |            |
+| By 01/31 - Download fitabase data                             |            |
 
 #### Feedback: 
 | Task                                                          | Completed? |

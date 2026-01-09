@@ -515,6 +515,22 @@ final.to_csv("../Data/12.17.2025/final_dataset.csv")
 # Check sample sizes!
 final = pd.read_csv("../Data/12.17.2025/final_dataset.csv")
 ##########
+
+## Check pt's not in fitabase
+activ['record_id'] = activ['record_id'].str.lower()
+fitabase_ids = set(activ['record_id'].unique())
+final_ids = set(final['record_id'].unique())
+
+not_in_fitabase = final_ids - fitabase_ids
+only_in_fitabase = fitabase_ids - final_ids
+
+print("\nNot in fitabase:")
+print(sorted(not_in_fitabase))
+
+print("\nOnly in fitabase:")
+print(sorted(only_in_fitabase))
+
+## Check columns and data
 final.columns
 print(final['mvpa_mean'].notna().sum())
 print(final['doi_to_sxresolution'].notna().sum())
