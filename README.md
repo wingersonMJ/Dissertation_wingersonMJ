@@ -52,6 +52,7 @@ May - July, 2026
 |     Joint modeling                                            |            |
 |          LinMixedModel for mvpa over time; coxPH over time    |            |
 |          Joint model hazard with subject mvpa slope & intercept|           |
+| Poisson regression instead of log-transformation              |            |
 | Select potential covariates                                   |            |
 | Explore alternative PA variables                              |            |
 |     Light activity                                            |            |
