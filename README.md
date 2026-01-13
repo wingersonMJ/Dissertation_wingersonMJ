@@ -1,5 +1,9 @@
 # Wingerson MJ - Dissertation Progress
 
+**The following is a temporary placeholder while I analyize data and write 
+my results sections. I will update periodically with new findings!**
+
+
 ## Aim 1: 
 
 **To investigate  the optimal volume of moderate-to-vigorous physical 
