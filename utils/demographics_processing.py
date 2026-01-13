@@ -59,4 +59,4 @@ def demog_processing(
                 show=True
             )
 
-    return wide_df.copy()
+    return wide_df

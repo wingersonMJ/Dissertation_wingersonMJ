@@ -25,6 +25,8 @@ def weekly_processing(
     :param show: To show the figures.
     :return: Pandas df with weekly survey data. 
     """
+    # make a copy of demog
+    demog_df_temp = demog_df.copy
     # combine columns; different variables depending on MEDIC group...
     weekly['exercise_feelings'] = weekly['exercise_feelings'].fillna(
         weekly['exercise5days_feelings'])
@@ -57,7 +59,7 @@ def weekly_processing(
 
     # limit to just when still symptomatic
     weekly_merged = weekly.merge(
-        demog_df[['record_id', 'sx_resolution_date']],
+        demog_df_temp[['record_id', 'sx_resolution_date']],
         on='record_id',
         how='left'
     )
