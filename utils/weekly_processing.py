@@ -8,7 +8,6 @@ def weekly_processing(
     data,
     demog_df,
     vars_to_mean,
-    save,
     show
 ):
     """
@@ -21,12 +20,12 @@ def weekly_processing(
     :param demog_df: A Pandas df that contains 'record_id' and 
     'sx_resolution_date' for each subject. 
     :param vars_to_mean: A list of variables that need mean columns.
-    :param save: To save the figures.
     :param show: To show the figures.
     :return: Pandas df with weekly survey data. 
     """
     # make a copy of demog
-    demog_df_temp = demog_df.copy
+    demog_df_temp = demog_df.copy()
+    weekly = data.copy()
     # combine columns; different variables depending on MEDIC group...
     weekly['exercise_feelings'] = weekly['exercise_feelings'].fillna(
         weekly['exercise5days_feelings'])
@@ -113,7 +112,7 @@ def weekly_processing(
             x_label=col,
             title=f"{col} across weeks",
             kde=True,
-            save=save,
+            save=False,
             show=show
         )
     

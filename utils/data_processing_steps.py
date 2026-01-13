@@ -10,21 +10,21 @@ from utils.weekly_processing import weekly_processing
 
 ### Blood pre-processing methods
 def blood_preprocessing(
-    blood_path,
+    blood_data_path,
     blood_cols,
     blood_labels,
     blood_save,
     blood_show,
     bdnf1_path,
     bdnf2_path,
-    blood_path,
+    blood_save_path,
     blood_method
     ):
     """
     All of the necessary blood pre-processing steps. Outlined below with 
     header comments. 
 
-    :param blood_path: Path to blood data.
+    :param blood_data_path: Path to blood data.
     :param blood_cols: Columns that include the actual blood data.
     :blood_labels: A dictionary of blood columns and the desired labels 
     to use in plotting. 
@@ -32,13 +32,13 @@ def blood_preprocessing(
     :blood_show: Do I want to show the blood figures
     :bdnf1_path: The path to save BDNF - visit 1
     :bdnf2_path: The path to save BDNF - visit 2
-    :blood_path: The path to save the final blood figs. DO NOT INCLUDE
+    :blood_save_path: The path to save the final blood figs. DO NOT INCLUDE
     THE .PNG AT THE END OF THIS ONE. JUST THE RELATIVE FOLDER PATH!!
     :blood_method: Options include LOQ, Windsor, Log.
     :return: A df of the final processed blood data.
     """
     # read in data 
-    blood_df = pd.read_csv(blood_path)
+    blood_df = pd.read_csv(blood_data_path)
 
     # use windsorize, loq, and log functions
     log_blood = log_transform(data=blood_df, columns=blood_cols)
@@ -96,8 +96,8 @@ def blood_preprocessing(
         log_loq=log_loq,
         x=col,
         x_label=label,
-        path=blood_path,
-        save=(f"{blood_save}_col.png"),
+        path=f"{blood_save_path}/{col}.png",
+        save=blood_save,
         show=blood_show,
         kde=True
     )
@@ -155,14 +155,6 @@ def fitbit_demog_weekly(
     wear_df = pd.read_csv(wear_path)
     weekly_df = pd.read_csv(weekly_path)
 
-    # exicute demog first
-    demog_df = pd.read_csv(demog_path)
-    final_demog = demog_processing(
-        data=demog_df,
-        repeated_cols=demog_repeated_cols,
-        interesting_cols=demog_interesting_cols
-    )
-
     # fitbit minimum wear time
     activity_df = minimum_wear_time(
         activity_df=activity_df,
@@ -172,12 +164,20 @@ def fitbit_demog_weekly(
 
     # rename
     activity_df, wear_df, demog_df = renaming(
-    activity_df=activity_df,
-    wear_df=wear_df,
-    demog_df=demog_df,
-    id_mapping=id_mapping,
-    record_id='record_id',
-    verbose=verbose
+        activity_df=activity_df,
+        wear_df=wear_df,
+        demog_df=demog_df,
+        id_mapping=id_mapping,
+        record_id='record_id',
+        verbose=verbose
+    )
+
+    # execute demog
+    final_demog = demog_processing(
+        data=demog_df,
+        repeated_cols=demog_repeated_cols,
+        interesting_cols=demog_interesting_cols,
+        show=True
     )
       
     # set monitoring period
@@ -189,7 +189,7 @@ def fitbit_demog_weekly(
     )
 
     # define compliance
-    activity_df = compliance(activity_df=activity_df, threshold=days_minimum)
+    activity_df = compliance(activity_df=activity_df, days_threshold=days_minimum)
 
     # convert to wide
     final_activity = wide_activity(
@@ -203,7 +203,6 @@ def fitbit_demog_weekly(
         data=weekly_df,
         demog_df=final_demog,
         vars_to_mean=weekly_vars_to_mean,
-        save=False,
         show=True
     )
 

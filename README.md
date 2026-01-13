@@ -1,182 +1,73 @@
 # Wingerson MJ - Dissertation Progress
 
-This project will track my progress toward dissertation completion.  
+## Aim 1: 
 
-**Expected Defense:** 
-May - July, 2026
+**To investigate  the optimal volume of moderate-to-vigorous physical 
+activity (MVPA) for post-concussion symptom resolution.**  
 
+- MVPA
+- Time to symptom resolution
+- Potential covariates:
+    - Initial symptom severity
+    - Biological Sex
+    - Age
+    - Time since injury
+- Other considerations:
+    - Weekly survey symptoms
+    - Weekly survey bariers to EX
+    - Type of PA being performed
 
-## Task tracking:
+**Primary purpose:** Find inflection point in relationship between 
+MVPA and time to symptom resolution. This reflects optimal MVPA 
+volume. 
 
-**Where am I at in the process and what tasks am I working on?**  
+**Secondary approaches:** Use Cox PH to model time to symptom resolution. 
+Build KM curves for high vs low MVPA groups separately (find value with 
+best separation between groups). Or, instead use PSaC as binary 
+outcome and identify cut-point for MVPA to predict PSaC development.  
 
-#### Tracking of final study participants:
-| Task                                                          | Completed? |
-| ------------------------------------------------------------- | :--------: |
-| CHCOEx_083 - Visit 3 (this week)                              | Y          |
-| CHCOEx_085 - Visit 3 (at 56-days post-v3)                     |            |
-| CHCOEx_086 - Visit 3 (around 2/5)                             |            |
-| CHCOEx_087 - Visit 3 (around 1/15)                            |            |
-| CHCOEx_088 - Visit 3 (around 1/15)                            |            |
-| CHCOEx_089 - Visit 2 (this week)                              | Y          |
-| CHCOEx_089 - Visit 3 (around 3/11)                            |            |
-| bch_058 - Visit 3 (at 56-days)                                |            |
-| bch_059 - Visit 3 (around 2/4)                                |            |
-|                                                               |            |
-| Add to Fitabase:                                              |            |
-|     bch_024 - Logged-in on BCH_015 account                    | Y          |
-|     bch_025 - Lost to f/u                                     | Y          |
-|     bch_028 - Lost to f/u                                     | Y          |
-|     bch_032 - Lost to f/u                                     | Y          |
-|     bch_036 - Entered!                                        | Y          |
-|     bch_048 - Lost to f/u                                     | Y          |
-|     bch_055 - Entered!                                        | Y          |
-|     bch_058 - Entered!                                        | Y          |
-|     bch_059 - No account                                      | Y          |
-|     CHCOEx_003 - No fitbit data                               | Y          |
-|     CHCOEx_004 - Participant changed password                 | Y          |
-|     CHCOEx_012 - Lost to f/u                                  | Y          |
-|     CHCOEx_022 - Lost to f/u                                  | Y          |
-|     CHCOEx_024 - Lost to f/u                                  | Y          |
-|     CHCOEx_028 - Sustained second conc. before RTP (exclude)  | Y          |
-|     CHCOEx_030 - Lost to f/u                                  | Y          |
-|     CHCOEx_032 - Entered!                                     | Y          |
-|     CHCOEx_034 - Participant changed password                 | Y          |
-|     CHCOEx_040 - No fitbit data                               | Y          |
-|     CHCOEx_043 - Entered!                                     | Y          |
-|     CHCOEx_044 - No fitbit data                               | Y          |
-|     CHCOEx_048 - Lost to f/u                                  | Y          |
-|     CHCOEx_050 - No fitbit data                               | Y          |
-|     CHCOEx_053 - Lost to f/u                                  | Y          |
-|     CHCOEx_057 - Lost to f/u                                  | Y          |
-|     CHCOEx_058 - Lost to f/u                                  | Y          |
-|     CHCOEx_066 - Lost to f/u                                  | Y          |
-|     CHCOEx_073 - Lost to f/u                                  | Y          |
-|     CHCOEx_089                                                |            |
+## Aim 2:
 
-#### Data decisions to make:
-| Task                                                          | Completed? |
-| ------------------------------------------------------------- | :--------: |
-| Use MRI (~10) and/or MSK (~25) and bike                       | Yes        |
-| Run with just these subjects? Or still wait to 1/31?          | Yes        |
-| How to address high values for sx_resolution time?            | Cut at 180 |
-|     Minimum number of days for monitoring period: 10?         | Y          |
-|     Max days: either 28, 31, or ~75th pct of time_sx          | Y          |
-| Log transform                                                 | Y          |
-|     Maximum number of days for monitoring period: 28?         |            |
-|     Compliance threshold:                                     | Yes        |
-|          Based on avg days/week over variable monitoring pd.  | Yes        |
-|          What cut-off to use? 3/7 vs 4/7                      | 3/7        |
-| RHSC 8990 (Doctoral Thesis): Listed as IP                     | Carly      |
-|     Summer 2023 (1 credit)                                    | Carly      |
-|     Summer 2024 (1 credit)                                    | Carly      |
-|     Spring 2024 (2 credit)                                    | Carly      |
-|     Summer 2026 (5 credit)                                    | Y          |
-| Confirm w/ David all coursework and dissertation credits work | Y          |
-| Check if Thesis Advisory Committee needs checked in UCDAcess  |            |
-| Check if Research Project Title needs checked in UCDAcess     |            |
-| Check batch effects                                           |            |
-| Send out email to schedule Defense                            |            |
+**To explore how Brain-Derived Neurotrophic Factor (BDNF) changes 
+throughout concussion symptom recovery in relation to exercise behavior.**  
 
-#### Aim 1:
-| Task                                                          | Completed? |
-| ------------------------------------------------------------- | :--------: |
-| Define primary analytical approach                            |            |
-|     Inflection point                                          |            |
-|     Cox PH with high vs low MVPA groups                       |            |
-|          MVPA cut-point value that best differentiates PSaC   |            |
-|     Alignment strategy                                        |            |
-|          Cox PH with time-varying MVPA - left truncated       |            |
-|          sx_time ~ mvpa_wk1 + mvpa_wk2 + ... (weeks from doi) |            |
-|     Joint modeling                                            |            |
-|          LinMixedModel for mvpa over time; coxPH over time    |            |
-|          Joint model hazard with subject mvpa slope & intercept|           |
-| Poisson regression instead of log-transformation              |            |
-| Select potential covariates                                   |            |
-| Explore alternative PA variables                              |            |
-|     Light activity                                            |            |
-|     Exercise type (aerobic vs strength, etc.)                 |            |
-| Explore alternative research questions                        |            |
-|     MVPA and weekly symptoms?                                 |            |
-|     Explore barriers to MVPA on weekly surveys                |            |
+- MVPA 
+- BDNF at visits 1 and 2
+- Potential covariates:
+    - Time to visit 1
+    - Time to visit 2
+    - Symptom severity at visit 1
+    - Symptom severity at visit 2
+    - Batch effects
+- Other considerations:
+    - Explore other proteins (GFAP, IL-6, etc.)
+    - Explore other exercise metrics (Light PA, just moderate)
+    - Think about controling for time of aquisition
+    - Think about controling for time of last exercise session
+    - Consider Pedi-FABS for pre-injury exercise measure
 
-#### Aim 2:
-| Task                                                          | Completed? |
-| ------------------------------------------------------------- | :--------: |
-| Define primary analytical approach                            |            |
-|     Linear mixed effects regression                           |            |
-|     Time-varying model? Distributed lag model (DLM)           |            |
-|          L1 = 7-days prior to v2, L2 = all days b4 that       |            |
-| Select potential covariates                                   |            |
-| Explore alternative PA variables                              |            |
-|     Light activity                                            |            |
-|     Exercise type (aerobic vs strength, etc.)                 |            |
-| Explore alternative biomarkers                                |            |
-|     N4PA inflamatory markers                                  |            |
+**Primary purpose:** Determine if BDNF changes from visit 1 to visit 2, 
+and if the degree of change is associated with MVPA volumes in the 
+time between injury and initial assessment. Use linear mixed effects 
+regression.  
 
-#### Aim 3:
-| Task                                                          | Completed? |
-| ------------------------------------------------------------- | :--------: |
-| Define primary analytical approach                            |            |
-|     Linear mixed effects regression                           |            |
-|          v1, v2, v3 promis scores?                            |            |
-|          or just v2 and v3                                    |            |
-|     Some causal pathway type of approach                      |            |
-|          Mediator/moderator analysis?                         |            |
-| Select potential covariates                                   |            |
-| Explore alternative PA variables                              |            |
-|     Light activity                                            |            |
-|     Exercise type (aerobic vs strength, etc.)                 |            |
-| Explore alternatives to promis                                |            |
+## Aim 3: 
 
-#### Writing:
-| Task                                                          | Completed? |
-| ------------------------------------------------------------- | :--------: |
-| Title page                                                    |            |
-| Approval page                                                 |            |
-| Abstract                                                      |            |
-| Table of Contents                                             |            |
-| List of Tables & List of Figures                              |            |
-| Introduction                                                  |            |
-| CHAPTER I                                                     |            |
-|     Intro                                                     |            |
-|     Methods                                                   |            |
-|     Results                                                   |            |
-|     Discussion                                                |            |
-| CHAPTER II                                                    |            |
-|     Intro                                                     |            |
-|     Methods                                                   |            |
-|     Results                                                   |            |
-|     Discussion                                                |            |
-| CHAPTER III                                                   |            |
-|     Intro                                                     |            |
-|     Methods                                                   |            |
-|     Results                                                   |            |
-|     Discussion                                                |            |
-| Summary                                                       |            |
-| Appendix                                                      |            |
+**To investigate how MVPA affects psychosocial functioning in the two 
+months after symptom resolution.**  
 
+- MVPA 
+- Visit 3 surveys
+    - PROMIS scores
+    - PSQI
+    - Pedi-FABS at v3 
+- Visit 2 surveys
+    - Time to sx resolution 
+    - PROMIS scores at v2
+- Time to visit 1
 
-#### Presentation:
-| Task                                                          | Completed? |
-| ------------------------------------------------------------- | :--------: |
-| Not here yet...                                               |            |
-
-#### Paperwork/Deadlines:
-| Task                                                          | Completed? |
-| ------------------------------------------------------------- | :--------: |
-| By 01/31 - Download fitabase data                             |            |
-| Schedule writing check w/ grad school                         |            |
-| Dissertation application forms                                |            |
-|     Application for graduation - Between 2/2 and 6/5          |            |
-|     Exam Request Form & Biosketch - By 7/6                    |            |
-|     Send Thesis Approval Form to committee - By defense day   |            |
-|     Submit Thesis Approval to grad school - By 7/31           |            |
-|     Submit dissertation to ProQuest - By 7/31                 |            |
-|     Final format edits in ProQuest - By 8/7                   |            |
-| By 7/17 - Defend!                                             |            |
-
-#### Feedback: 
-| Task                                                          | Completed? |
-| ------------------------------------------------------------- | :--------: |
-| TBD                                                           |            |
+**Primary purpose:** Explore relationship between post-concussion MVPA and 
+psychosocial functioning at visit 3. Use regression to identify relationships 
+and control for factors such as visit 2 psychosocial functioning, 
+exercise in the time between V2 and V3 (self-report, Predi-FABS), 
+or time to visit 1.  

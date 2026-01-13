@@ -35,7 +35,8 @@ def minimum_wear_time(
     )
 
     # replace with nan if bool == false
-    temp_df.loc[~temp_df['bool'], 'TotalSteps':'bool'] = np.nan
+    cols_to_nan = temp_df.loc[:, 'TotalSteps':'bool'].columns[:-1]
+    temp_df.loc[~temp_df['bool'], cols_to_nan] = np.nan
 
     return temp_df
 
@@ -44,8 +45,6 @@ def renaming(
     activity_df,
     wear_df,
     demog_df,
-    weekly_df,
-    blood_df,
     id_mapping,
     record_id='record_id',
     verbose=True
@@ -137,14 +136,14 @@ def compliance(activity_df, days_threshold=3):
     """
     Define compliance threshold and filter data as such.
     
-    :param data: Activity data.
+    :param activity_df: Activity data.
     :param days_threshold: Days per week of compliance that are required.
     :return: A df of activity data with only compliant subjects included.
     """
-    days_threshold = np.round((days_threshold/7), 4)
+    threshold_proportion  = np.round((days_threshold/7), 4)
 
     compliant = activity_df.groupby('record_id')['bool'].mean()
-    compliant_subjects = compliant[compliant >= days_threshold].index
+    compliant_subjects = compliant[compliant >= threshold_proportion].index
     subjects_to_keep = activity_df[activity_df['record_id'].isin(compliant_subjects)]
 
     return subjects_to_keep

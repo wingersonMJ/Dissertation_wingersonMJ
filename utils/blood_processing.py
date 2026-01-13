@@ -18,7 +18,7 @@ def log_transform(data, columns):
 
     for col in columns:
         if (temp_df[col] <= 0).any():
-            print("Zero or negative values in {col}, cannot log")
+            print(f"Zero or negative values in {col}, cannot log")
         else:
             temp_df[col] = np.log(temp_df[col])
     
