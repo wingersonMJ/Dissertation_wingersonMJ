@@ -108,18 +108,8 @@ def blood_preprocessing(
     
     return final_blood
 
-
-
 # make for fitbit data
-
-# make for demographics
-
-# make for weekly surveys
-
-# final function will combine all of the previous
-# this is the one I will use at the end to get a final df.
-
-# save final df.
+    # use this part for fitbit decision-making function
 
 
 

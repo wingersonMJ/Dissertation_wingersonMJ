@@ -1,211 +1,29 @@
 import pandas as pd
 import numpy as np
 
-import matplotlib.pyplot as plt
-import seaborn as sns
+### Overall function for processing weekly survey data
+def weekly_processing(
+    data,
 
-plt.style.use('seaborn-v0_8-poster')
-
-# Read in all the datasets:
-demog = pd.read_csv("../Data/12.17.2025/demographics.csv")
-blood = pd.read_csv("../Data/12.17.2025/blood_assay.csv")
-activ = pd.read_csv("../Data/12.17.2025/activity_data.csv")
-wear = pd.read_csv("../Data/12.17.2025/fitbitWearTimeViaHR_merged.csv")
-weekly = pd.read_csv("../Data/12.17.2025/weekly_surveys.csv")
-
-##########
-# Demographcis processing
-##########
-### Convert to wide
-# get data from each visit individually
-visit1 = demog[demog['redcap_event_name'] == 'initial_visit_arm_1'].copy()
-visit2 = demog[demog['redcap_event_name'] == 'symptom_resolution_arm_1'].copy()
-visit3 = demog[demog['redcap_event_name'] == '8week_fu_arm_1'].copy()
-
-# subjects at visit 1, 2, 3
-print(len(visit1), len(visit2), len(visit3))
-
-# define which columns have repeated measures
-repeats = [
-    'pcsi_total_current_fu', 'promis_physfunc_total', 'promis_anx_total', 
-    'promis_dep_total', 'promis_fatig_total', 'promis_relat_total',
-    'psqi_global_score', 'pedifabs_total', 'pedifabs_mvpa']
-
-# subset to just the repeated measures, rename the repeated measures cols
-visit2_subset = visit2[['record_id'] + repeats].rename(
-    columns={col: f'{col}_v2' for col in repeats})
-
-visit3_subset = visit3[['record_id'] + repeats].rename(
-    columns={col: f'{col}_v3' for col in repeats})
-
-# merge - use either left or outer (left keeps all v1 subj, outer keep all)
-df_wide = visit1.merge(visit2_subset, on='record_id', how='left')
-df_wide = df_wide.merge(visit3_subset, on='record_id', how='left')
-df_wide = df_wide.drop(columns=['redcap_event_name'])
-
-# save figs for main cols of interest
-sns.histplot(data=df_wide, x='age_visit', kde=True)
-plt.xlabel("Age (in years)")
-plt.savefig("./figs/data_processing_figs/Age_kde.jpg", dpi=300)
-plt.show()
-
-sns.histplot(data=df_wide, x='doi_to_v1', kde=True)
-plt.xlabel("Time to visit 1 (days)")
-plt.savefig("./figs/data_processing_figs/doi_to_v1_kde.jpg", dpi=300)
-plt.show()
-
-sns.histplot(data=df_wide, x='doi_to_sxresolution', kde=True)
-plt.xlabel("Time to sx res")
-plt.savefig("./figs/data_processing_figs/sx_res_kde.jpg", dpi=300)
-plt.show()
-
-sns.histplot(data=df_wide, x='pcsi_total_current', kde=True)
-plt.xlabel("PCSI Visit 1")
-plt.savefig("./figs/data_processing_figs/pcsi_v1_kde.jpg", dpi=300)
-plt.show()
-
-sns.histplot(data=df_wide, x='pcsi_total_current_fu_v2', kde=True)
-plt.xlabel("PCSI Visit 2")
-plt.savefig("./figs/data_processing_figs/pcsi_v2_kde.jpg", dpi=300)
-plt.show()
-
-# check for outliers
-important_cols = [
-    'doi_to_dx', 'doi_to_v1', 'doi_to_sxresolution', 'v1_to_v2', 
-    'sxresoluton_to_v2', 'v2_to_v3', 'doi_to_rtp', 'age_visit',
-    'physactivity_durat', 'physactivity_freq', 'pcsi_total_current',
-    'pcsi_total_current_fu_v2', 'pcsi_total_current_fu_v3', 
-    'promis_physfunc_total', 'promis_physfunc_total_v2', 
-    'promis_physfunc_total_v3', 'promis_anx_total', 
-    'promis_dep_total', 'promis_fatig_total', 'promis_relat_total',
-    'psqi_global_score', 'pedifabs_total', 'pedifabs_mvpa',
-    'promis_anx_total_v2', 'promis_dep_total_v2', 'promis_fatig_total_v2', 
-    'promis_relat_total_v2', 'psqi_global_score_v2', 'pedifabs_total_v2', 
-    'pedifabs_mvpa_v2', 'promis_anx_total_v3', 'promis_dep_total_v3', 
-    'promis_fatig_total_v3', 'promis_relat_total_v3', 'psqi_global_score_v3',
-    'pedifabs_total_v3', 'pedifabs_mvpa_v3'
-]
-
-for col in important_cols:
-    sns.histplot(data=df_wide, x=col, kde=True)
-    plt.xlabel({col})
-    plt.show()
-
-### concerning cols/values:
-# doi_to_sxresolution - some high vals >120
-# v1_to_v2 - sime high vals > 90
-
-### Final demog
-final_demog = df_wide.copy()
-
-#############
-# Blood
-#############
-# also check for outliers
-blood_cols = blood.columns
-for col in blood_cols:
-    sns.histplot(data=blood, x=col, kde=True)
-    plt.xlabel({col})
-    plt.show()
-
-# determine which cols have potential outliers
-outlier_cols = [
-    'uchl1_con_v1', 'gfap_con_v1', 'nfl_con_v1', 'il1b_con_v1',
-    'il6_con_v1', 'il10_con_v1', 'tnfa_con_v1', 'bdnf_con_v1', 
-    'uchl1_con_v2', 'gfap_con_v2', 'nfl_con_v2', 'il1b_con_v2',
-    'il6_con_v2', 'il10_con_v2', 'tnfa_con_v2', 'bdnf_con_v2', 
-    'uchl1_con_v3', 'gfap_con_v3', 'nfl_con_v3', 'il1b_con_v3',
-    'il6_con_v3', 'il10_con_v3', 'tnfa_con_v3', 'bdnf_con_v3', 
-]
-
-### define methods for dealing with outliers
-# windsorize - cut of at 95th pct
-def windsorize(data, columns, percentile):
-    new_data = data.copy()
-
-    for col in columns:
-        pct = np.percentile(new_data[col].dropna(), percentile)
-        new_data[col] = new_data[col].where(new_data[col] <= pct, pct)
-
-    return new_data
-
-# mean of LOQ and value
-def loq_limiter(data, col, uloq, lloq):
-    new_data = data.copy()
-
-    new_data[col] = new_data[col].where(new_data[col] <= uloq, 
-                                        ((new_data[col] + uloq)/2))
+):
+    """
+    An overall function that takes the weekly survey data, limits
+    it to just the time when they were symptomatic (+7 days), and 
+    then converts it to wide format and generates "mean" columns
+    across all survey responses for the time frame.
     
-    new_data[col] = new_data[col].where(new_data[col] >= lloq, 
-                                        ((new_data[col] + lloq)/2))
+    :param data: Pandas df. 
+    """
 
-    return new_data
+    
 
-# log transform
-def log_trans(data, cols):
-    new_data = data.copy()
-    for col in cols:
-        if (new_data[col] <= 0).any():
-            print(f"Warning: {col} has zero or negative values")
-        new_data[col] = np.log(new_data[col])
+# overall function
+    # combine cols
+    # limit to just when symptomatic +7 days
+    # convert to wide
+    # create mean columns
 
-    return new_data
 
-### use windsor func
-blood_windsor = windsorize(blood, outlier_cols, percentile=95)
-
-### use loq func for each col that needs it
-blood_loq = blood.copy()
-for col in ['uchl1_con_v1', 'uchl1_con_v2', 'uchl1_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=40000, lloq=9.60)
-for col in ['gfap_con_v1', 'gfap_con_v2', 'gfap_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=4000, lloq=0.933)
-for col in ['nfl_con_v1', 'nfl_con_v2', 'nfl_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=2000, lloq=0.317)
-for col in ['il1b_con_v1', 'il1b_con_v2', 'il1b_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=48, lloq=0.010)
-for col in ['il6_con_v1', 'il6_con_v2', 'il6_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=160, lloq=0.028)
-for col in ['il10_con_v1', 'il10_con_v2', 'il10_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=300, lloq=0.143)
-for col in ['tnfa_con_v1', 'tnfa_con_v2', 'tnfa_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=400, lloq=0.481)
-for col in ['bdnf_con_v1', 'bdnf_con_v2', 'bdnf_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=60000, lloq=0.0293)
-
-# log transform both
-log_blood = log_trans(blood, outlier_cols)
-log_windsor = log_trans(blood_windsor, outlier_cols)
-log_loq = log_trans(blood_loq, outlier_cols)
-
-# explore and chose
-for col in outlier_cols:
-    fig, ax = plt.subplots(nrows=3, ncols=2)
-    ax[0,0].set_title("Before Log Transformations")
-    sns.histplot(blood, x=col, kde=True, ax=ax[0, 0])
-    ax[0,0].set_ylabel(f"{col}")
-    sns.histplot(blood_windsor, x=col, kde=True, ax=ax[1, 0])
-    ax[1,0].set_ylabel("Windsorized")
-    sns.histplot(blood_loq, x=col, kde=True, ax=ax[2, 0])
-    ax[2,0].set_ylabel("LOQ Limited")
-
-    ax[0,1].set_title("After Log Transformations")
-    sns.histplot(log_blood, x=col, kde=True, ax=ax[0, 1])
-    sns.histplot(log_windsor, x=col, kde=True, ax=ax[1, 1])
-    sns.histplot(log_loq, x=col, kde=True, ax=ax[2, 1])
-
-    plt.tight_layout()
-    plt.savefig(
-        f"./figs/data_processing_figs/blood_outliers/{col}.jpg",
-        dpi=300)
-    plt.close()
-
-### Decision time
-# final blood data 
-final_blood = log_loq.copy()
-final_blood['il10_con_v1'].mean()
-log_loq['il10_con_v1'].mean()
-blood['il10_con_v1'].mean()
 
 ##############
 # Weekly surveys
