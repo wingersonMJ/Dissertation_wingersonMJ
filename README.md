@@ -57,20 +57,26 @@ May - July, 2026
 #### Data decisions to make:
 | Task                                                          | Completed? |
 | ------------------------------------------------------------- | :--------: |
-| Use MRI (~10) and/or MSK (~25) subjects for Aim 1 as well?    |            |
-| Run with just these subjects? Or still wait to 1/31?          |            |
-| How to address high values for sx_resolution time?            |            |
-| Blood Outliers: Log transform, Windsorize, or LOQ Limiter?    |            |
-|      Check for batch effect, time effects, etc.               |            |
-| Weekly surveys: +7 days from sx_resolution?                   |            |
-| Adjusting MVPA vlaues - divide by 10 early so its all x10?    |            |
-| Fitbit Compliance:                                            |            |
-|     >= 600 min wear time?                                     |            |
-|     Minimum number of days for monitoring period: 10?         |            |
+| Use MRI (~10) and/or MSK (~25) and bike                       | Yes        |
+| Run with just these subjects? Or still wait to 1/31?          | Yes        |
+| How to address high values for sx_resolution time?            | Cut at 180 |
+|     Minimum number of days for monitoring period: 10?         | Y          |
+|     Max days: either 28, 31, or ~75th pct of time_sx          | Y          |
+| Log transform                                                 | Y          |
 |     Maximum number of days for monitoring period: 28?         |            |
-|     Compliance threshold:                                     |            |
-|          Based on avg days/week over variable monitoring pd.  |            |
-|          What cut-off to use? 3/7 vs 4/7                      |            |
+|     Compliance threshold:                                     | Yes        |
+|          Based on avg days/week over variable monitoring pd.  | Yes        |
+|          What cut-off to use? 3/7 vs 4/7                      | 3/7        |
+| RHSC 8990 (Doctoral Thesis): Listed as IP                     | Carly      |
+|     Summer 2023 (1 credit)                                    | Carly      |
+|     Summer 2024 (1 credit)                                    | Carly      |
+|     Spring 2024 (2 credit)                                    | Carly      |
+|     Summer 2026 (5 credit)                                    | Y          |
+| Confirm w/ David all coursework and dissertation credits work | Y          |
+| Check if Thesis Advisory Committee needs checked in UCDAcess  |            |
+| Check if Research Project Title needs checked in UCDAcess     |            |
+| Check batch effects                                           |            |
+| Send out email to schedule Defense                            |            |
 
 #### Aim 1:
 | Task                                                          | Completed? |
@@ -160,6 +166,15 @@ May - July, 2026
 | Task                                                          | Completed? |
 | ------------------------------------------------------------- | :--------: |
 | By 01/31 - Download fitabase data                             |            |
+| Schedule writing check w/ grad school                         |            |
+| Dissertation application forms                                |            |
+|     Application for graduation - Between 2/2 and 6/5          |            |
+|     Exam Request Form & Biosketch - By 7/6                    |            |
+|     Send Thesis Approval Form to committee - By defense day   |            |
+|     Submit Thesis Approval to grad school - By 7/31           |            |
+|     Submit dissertation to ProQuest - By 7/31                 |            |
+|     Final format edits in ProQuest - By 8/7                   |            |
+| By 7/17 - Defend!                                             |            |
 
 #### Feedback: 
 | Task                                                          | Completed? |
