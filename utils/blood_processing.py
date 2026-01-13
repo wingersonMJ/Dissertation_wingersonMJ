@@ -102,6 +102,7 @@ def loq_limiter(data, columns, upper, lower, middle=False, log=False):
 
     return temp_df
 
+### Actually applying the LOQ method
 def loq_applied(data, middle=False, log=False):
     """
     Actually applying the LOQ method with quanterix upper and 
@@ -110,45 +111,88 @@ def loq_applied(data, middle=False, log=False):
     :param data: The starting dataset (should be the raw sample values).
     :param middle: To include the middle option (see loq_limiter above).
     :param log: To log or not to log, that is the question...
+    :return: Pandas df of transformed data.
     """
     temp_df = data.copy()
 
     # UCH-L1
-    for col in ['uchl1_con_v1', 'uchl1_con_v2', 'uchl1_con_v3']:
-        temp_df = loq_limiter(
-            data=temp_df,
-            columns=col,
-            upper=40000,
-            lower=9.60,
-            middle=middle,
-            log=log
-            )
+    temp_df = loq_limiter(
+        data=temp_df,
+        columns=['uchl1_con_v1', 'uchl1_con_v2', 'uchl1_con_v3'],
+        upper=40000,
+        lower=9.60,
+        middle=middle,
+        log=log
+        )
 
     # GFAP
-    for col in ['gfap_con_v1', 'gfap_con_v2', 'gfap_con_v3']:
-        temp_df = loq_limiter(
-            data=temp_df,
-            columns=col,
-            upper=40000,
-            lower=9.60,
-            middle=middle,
-            log=log
-            )
+    temp_df = loq_limiter(
+        data=temp_df,
+        columns=['gfap_con_v1', 'gfap_con_v2', 'gfap_con_v3'],
+        upper=4000,
+        lower=0.933,
+        middle=middle,
+        log=log
+        )
 
+    # NF-L
+    temp_df = loq_limiter(
+        data=temp_df,
+        columns=['nfl_con_v1', 'nfl_con_v2', 'nfl_con_v3'],
+        upper=2000,
+        lower=0.317,
+        middle=middle,
+        log=log
+        )
 
-    loq_limiter(data, columns, upper, lower, middle=False, log=False):
+    # IL-1beta
+    temp_df = loq_limiter(
+        data=temp_df,
+        columns=['il1b_con_v1', 'il1b_con_v2', 'il1b_con_v3'],
+        upper=48,
+        lower=0.010,
+        middle=middle,
+        log=log
+        )
 
-    for col in ['gfap_con_v1', 'gfap_con_v2', 'gfap_con_v3']:
-        blood_loq = loq_limiter(blood_loq, col=col, uloq=4000, lloq=0.933)
-    for col in ['nfl_con_v1', 'nfl_con_v2', 'nfl_con_v3']:
-        blood_loq = loq_limiter(blood_loq, col=col, uloq=2000, lloq=0.317)
-    for col in ['il1b_con_v1', 'il1b_con_v2', 'il1b_con_v3']:
-        blood_loq = loq_limiter(blood_loq, col=col, uloq=48, lloq=0.010)
-    for col in ['il6_con_v1', 'il6_con_v2', 'il6_con_v3']:
-        blood_loq = loq_limiter(blood_loq, col=col, uloq=160, lloq=0.028)
-    for col in ['il10_con_v1', 'il10_con_v2', 'il10_con_v3']:
-        blood_loq = loq_limiter(blood_loq, col=col, uloq=300, lloq=0.143)
-    for col in ['tnfa_con_v1', 'tnfa_con_v2', 'tnfa_con_v3']:
-        blood_loq = loq_limiter(blood_loq, col=col, uloq=400, lloq=0.481)
-    for col in ['bdnf_con_v1', 'bdnf_con_v2', 'bdnf_con_v3']:
-        blood_loq = loq_limiter(blood_loq, col=col, uloq=60000, lloq=0.0293)
+    # IL-6
+    temp_df = loq_limiter(
+        data=temp_df,
+        columns=['il6_con_v1', 'il6_con_v2', 'il6_con_v3'],
+        upper=160,
+        lower=0.028,
+        middle=middle,
+        log=log
+        )
+
+    # IL-10
+    temp_df = loq_limiter(
+        data=temp_df,
+        columns=['il10_con_v1', 'il10_con_v2', 'il10_con_v3'],
+        upper=300,
+        lower=0.143,
+        middle=middle,
+        log=log
+        )
+
+    # TNF-alpha
+    temp_df = loq_limiter(
+        data=temp_df,
+        columns=['tnfa_con_v1', 'tnfa_con_v2', 'tnfa_con_v3'],
+        upper=400,
+        lower=0.481,
+        middle=middle,
+        log=log
+        )
+
+    # BDNF
+    temp_df = loq_limiter(
+        data=temp_df,
+        columns=['bdnf_con_v1', 'bdnf_con_v2', 'bdnf_con_v3'],
+        upper=60000,
+        lower=0.0293,
+        middle=middle,
+        log=log
+        )
+    
+    return temp_df

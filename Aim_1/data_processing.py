@@ -1,21 +1,37 @@
 import pandas as pd
 import numpy as np
 
-from utils.plots.exploration import 
-from utils.blood_processing import log_transform, windsorize, loq_limiter
+from utils.plots.exploration import mj_hist, mj_blood_plots
+from utils.blood_processing import log_transform, windsorize, loq_limiter, loq_applied
 
-def preprocessing(
+### Blood pre-processing methods
+def blood_preprocessing(
     blood_path,
     blood_cols,
-
+    blood_labels,
+    blood_save,
+    blood_show,
+    bdnf1_path,
+    bdnf2_path,
+    blood_path,
+    blood_method
     ):
     """
-    All of the necessary pre-processing steps. Outlined below with 
+    All of the necessary blood pre-processing steps. Outlined below with 
     header comments. 
 
     :param blood_path: Path to blood data.
     :param blood_cols: Columns that include the actual blood data.
-
+    :blood_labels: A dictionary of blood columns and the desired labels 
+    to use in plotting. 
+    :blood_save: Do I want to save the blood figures
+    :blood_show: Do I want to show the blood figures
+    :bdnf1_path: The path to save BDNF - visit 1
+    :bdnf2_path: The path to save BDNF - visit 2
+    :blood_path: The path to save the final blood figs. DO NOT INCLUDE
+    THE .PNG AT THE END OF THIS ONE. JUST THE RELATIVE FOLDER PATH!!
+    :blood_method: Options include LOQ, Windsor, Log.
+    :return: A df of the final processed blood data.
     """
     # read in data 
     blood_df = pd.read_csv(blood_path)
@@ -34,103 +50,76 @@ def preprocessing(
         Upercentile=95, 
         Lpercentile=5, 
         log=True)
-    
-    # replace with loq_applied function when finished
-    loq_df = loq_limiter(
+    loq_df = loq_applied(
         data=blood_df, 
-        columns=blood_cols, 
-        upper=, # need to find a way to add this in
-        lower=, # need to find a way to add this in
-        middle=True, 
+        middle=False, 
         log=False)
-    log_loq = loq_limiter(
-        data=blood_df, 
-        columns=blood_cols, 
-        upper=, # need to find a way to add this in
-        lower=, # need to find a way to add this in
-        middle=True, 
+    log_loq = loq_applied(
+        data=blood_df,
+        middle=False,
         log=True)
+        
+    # plot BDNF at both visits 
+    mj_hist(
+        data=log_blood,
+        x="bdnf_con_v1",
+        x_label="BDNF, Visit 1",
+        title="Log-Transformed BDNF Concentrations",
+        kde=True,
+        save=blood_save,
+        show=blood_show,
+        path=bdnf1_path
+    )
+    mj_hist(
+        data=log_blood,
+        x="bdnf_con_v2",
+        x_label="BDNF, Visit 2",
+        title="Log-Transformed BDNF Concentrations",
+        kde=True,
+        save=blood_save,
+        show=blood_show,
+        path=bdnf2_path
+    )
+
+    # plot all blood data
+    for col, label in blood_labels.items():
+        mj_blood_plots(
+        raw_df=blood_df,
+        windsor_df=windsor_df,
+        loq_df=loq_df,
+        log_raw=log_blood,
+        log_windsor=log_windsor,
+        log_loq=log_loq,
+        x=col,
+        x_label=label,
+        path=blood_path,
+        save=(f"{blood_save}_col.png"),
+        show=blood_show,
+        kde=True
+    )
     
-    # add in 
+    # save final blood data
+    if blood_method == "LOQ":
+        final_blood = log_loq.copy()
+    elif blood_method == "Windsor":
+        final_blood = log_windsor.copy()
+    elif blood_method == "Log":
+        final_blood = log_blood.copy()
     
-    # plot blood stuff
+    return final_blood
 
 
 
+# make for fitbit data
 
+# make for demographics
 
+# make for weekly surveys
 
+# final function will combine all of the previous
+# this is the one I will use at the end to get a final df.
 
-
-
-for col in ['uchl1_con_v1', 'uchl1_con_v2', 'uchl1_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=40000, lloq=9.60)
-for col in ['gfap_con_v1', 'gfap_con_v2', 'gfap_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=4000, lloq=0.933)
-for col in ['nfl_con_v1', 'nfl_con_v2', 'nfl_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=2000, lloq=0.317)
-for col in ['il1b_con_v1', 'il1b_con_v2', 'il1b_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=48, lloq=0.010)
-for col in ['il6_con_v1', 'il6_con_v2', 'il6_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=160, lloq=0.028)
-for col in ['il10_con_v1', 'il10_con_v2', 'il10_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=300, lloq=0.143)
-for col in ['tnfa_con_v1', 'tnfa_con_v2', 'tnfa_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=400, lloq=0.481)
-for col in ['bdnf_con_v1', 'bdnf_con_v2', 'bdnf_con_v3']:
-    blood_loq = loq_limiter(blood_loq, col=col, uloq=60000, lloq=0.0293)
-
-# log transform both
-log_blood = log_trans(blood, outlier_cols)
-log_windsor = log_trans(blood_windsor, outlier_cols)
-log_loq = log_trans(blood_loq, outlier_cols)
-
-# explore and chose
-for col in outlier_cols:
-    fig, ax = plt.subplots(nrows=3, ncols=2)
-    ax[0,0].set_title("Before Log Transformations")
-    sns.histplot(blood, x=col, kde=True, ax=ax[0, 0])
-    ax[0,0].set_ylabel(f"{col}")
-    sns.histplot(blood_windsor, x=col, kde=True, ax=ax[1, 0])
-    ax[1,0].set_ylabel("Windsorized")
-    sns.histplot(blood_loq, x=col, kde=True, ax=ax[2, 0])
-    ax[2,0].set_ylabel("LOQ Limited")
-
-    ax[0,1].set_title("After Log Transformations")
-    sns.histplot(log_blood, x=col, kde=True, ax=ax[0, 1])
-    sns.histplot(log_windsor, x=col, kde=True, ax=ax[1, 1])
-    sns.histplot(log_loq, x=col, kde=True, ax=ax[2, 1])
-
-    plt.tight_layout()
-    plt.savefig(
-        f"./figs/data_processing_figs/blood_outliers/{col}.jpg",
-        dpi=300)
-    plt.close()
-
-### Decision time
-# final blood data 
-final_blood = log_loq.copy()
-final_blood['il10_con_v1'].mean()
-log_loq['il10_con_v1'].mean()
-blood['il10_con_v1'].mean()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+# save final df.
 
 
 
