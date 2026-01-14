@@ -40,7 +40,7 @@ def blood_preprocessing(
     # read in data 
     blood_df = pd.read_csv(blood_data_path)
 
-    # use windsorize, loq, and log functions
+    # use windsorize and log functions
     log_blood = log_transform(data=blood_df, columns=blood_cols)
     windsor_df = windsorize(
         data=blood_df, 
@@ -53,14 +53,6 @@ def blood_preprocessing(
         columns=blood_cols, 
         Upercentile=95, 
         Lpercentile=5, 
-        log=True)
-    loq_df = loq_applied(
-        data=blood_df, 
-        middle=False, 
-        log=False)
-    log_loq = loq_applied(
-        data=blood_df,
-        middle=False,
         log=True)
         
     # plot BDNF at both visits 
@@ -88,24 +80,20 @@ def blood_preprocessing(
     # plot all blood data
     for col, label in blood_labels.items():
         mj_blood_plots(
-        raw_df=blood_df,
-        windsor_df=windsor_df,
-        loq_df=loq_df,
-        log_raw=log_blood,
-        log_windsor=log_windsor,
-        log_loq=log_loq,
-        x=col,
-        x_label=label,
-        path=f"{blood_save_path}/{col}.png",
-        save=blood_save,
-        show=blood_show,
-        kde=True
-    )
+            raw_df=blood_df,
+            windsor_df=windsor_df,
+            log_raw=log_blood,
+            log_windsor=log_windsor,
+            x=col,
+            x_label=label,
+            path=f"{blood_save_path}/{col}.png",
+            save=blood_save,
+            show=blood_show,
+            kde=True
+        )
     
     # save final blood data
-    if blood_method == "LOQ":
-        final_blood = log_loq.copy()
-    elif blood_method == "Windsor":
+    if blood_method == "Windsor":
         final_blood = log_windsor.copy()
     elif blood_method == "Log":
         final_blood = log_blood.copy()

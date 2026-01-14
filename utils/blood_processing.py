@@ -1,10 +1,6 @@
 import pandas as pd
 import numpy as np
 
-
-# a function for applying those things
-# build the plotting function in ./utils/plots
-
 ### log transform function
 def log_transform(data, columns):
     """
@@ -23,7 +19,6 @@ def log_transform(data, columns):
             temp_df[col] = np.log(temp_df[col])
     
     return temp_df
-
 
 ### windsorize function
 def windsorize(data, columns, Upercentile, Lpercentile, log=False):
@@ -78,12 +73,12 @@ def loq_limiter(data, columns, upper, lower, middle=False, log=False):
             # upper limit
             temp_df[col] = temp_df[col].where(
                 temp_df[col] <= upper, 
-                (temp_df[col] + upper) / 2
+                ((temp_df[col] + upper) / 2)
             )
             # lower limit
             temp_df[col] = temp_df[col].where(
                 temp_df[col] >= lower,
-                (temp_df[col] + lower) / 2
+                ((temp_df[col] + lower) / 2)
             )
         else:
             # upper limit

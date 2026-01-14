@@ -48,10 +48,8 @@ def mj_hist(data, x, x_label,
 def mj_blood_plots(
     raw_df,
     windsor_df,
-    loq_df,
     log_raw,
     log_windsor,
-    log_loq,
     x,
     x_label,
     path,
@@ -76,22 +74,24 @@ def mj_blood_plots(
     :param show: To show. Default is True. 
     :param kde: To include KDE. Default is True.
     """
-    fig, ax = plt.subplots(nrows=3, ncols=2, figsize=(12, 10))
+    fig, ax = plt.subplots(nrows=2, ncols=2, figsize=(12, 10))
 
     ax[0,0].set_title("Before Log Transformations")
     ax[0,1].set_title("After Log Transformations")
 
     ax[0,0].set_ylabel(f"Raw {x_label}")
     ax[1,0].set_ylabel("Windsorized")
-    ax[2,0].set_ylabel("LOQ-Limited")
+
+    ax[0,0].set_xlabel("")
+    ax[0,1].set_xlabel("")
+    ax[1,0].set_xlabel(x_label)
+    ax[1,1].set_xlabel(x_label)
 
     sns.histplot(raw_df, x=x, kde=kde, ax=ax[0, 0])
     sns.histplot(windsor_df, x=x, kde=kde, ax=ax[1, 0])
-    sns.histplot(loq_df, x=x, kde=kde, ax=ax[2, 0])
 
     sns.histplot(log_raw, x=x, kde=kde, ax=ax[0, 1])
     sns.histplot(log_windsor, x=x, kde=kde, ax=ax[1, 1])
-    sns.histplot(log_loq, x=x, kde=kde, ax=ax[2, 1])
 
     plt.tight_layout()
     if save:

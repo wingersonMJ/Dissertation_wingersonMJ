@@ -2,7 +2,7 @@ from utils.data_processing_steps import blood_preprocessing
 from utils.data_processing_steps import fitbit_demog_weekly, combine
 
 ### data paths
-blood_data_path = "../Data/12.17.2025/demographics.csv"
+blood_data_path = "../Data/12.17.2025/blood_assay.csv"
 demog_path = "../Data/12.17.2025/demographics.csv"
 activity_path = "../Data/12.17.2025/activity_data.csv"
 wear_path = "../Data/12.17.2025/fitbitWearTimeViaHR_merged.csv"
@@ -84,12 +84,12 @@ final_blood = blood_preprocessing(
     blood_cols=blood_cols,
     blood_labels=blood_labels,
     blood_save=True,
-    blood_show=True,
+    blood_show=False,
     bdnf1_path=bdnf1_path,
     bdnf2_path=bdnf2_path,
     blood_save_path=blood_save_path,
     blood_method=blood_method
-)
+) # returns final blood df, bdnf plots, and blood_processing plots
 
 ### Process Fitbit, demographics, and weekly survey data
 final_demog, final_activity, final_weekly = fitbit_demog_weekly(
