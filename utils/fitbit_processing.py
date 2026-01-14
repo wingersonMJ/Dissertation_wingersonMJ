@@ -108,26 +108,47 @@ def set_monitoring_period(
     """
     # merge activity data with sx_resolution_date
     activity_df = activity_df.merge(
-        demog_df[['record_id', 'sx_resolution_date']],
+        demog_df[['record_id', 'sx_resolution_date', 'v1_date']],
         on='record_id',
         how='left'
     )
 
-    # sort by activity date and generate a counter for days of data
+    # convert date columns to datetime
+    activity_df['ActivityDate'] = pd.to_datetime(activity_df['ActivityDate'])
+    activity_df['sx_resolution_date'] = pd.to_datetime(activity_df['sx_resolution_date'])
+    activity_df['v1_date'] = pd.to_datetime(activity_df['v1_date'])
+
+    # sort by activity date 
     activity_df = activity_df.sort_values(['record_id', 'ActivityDate'])
-    activity_df['day_num'] = activity_df.groupby('record_id').cumcount() + 1
 
-    # make a mask for activity days before sx_res_date
-    activity_df['before_resolution'] = activity_df['ActivityDate'] <= activity_df['sx_resolution_date']
-    # count the number of days of data a subject has before sx_res_date
-    activity_df['sx_day_num'] = activity_df.groupby('record_id')['before_resolution'].transform('sum')
-    # set a cut-off range for the monitoring period
-    activity_df['cutoff_day'] = activity_df['sx_day_num'].clip(min_days, max_days)
-    activity_df = activity_df.drop(columns='before_resolution')
+    # calc monitoring period boundaries
+    activity_df['min_monitoring_end_date'] = (
+        activity_df['v1_date'] + pd.Timedelta(days=min_days)
+    )
+    activity_df['max_monitoring_end_date'] = (
+        activity_df['v1_date'] + pd.Timedelta(days=max_days)
+    )
 
-    # filter to keep only days <= cutoff day
-    activity_df = activity_df[activity_df['day_num'] <= activity_df['cutoff_day']]
-    activity_df = activity_df.drop(columns=['sx_resolution_date', 'sx_day_num', 'cutoff_day'])
+    # get actual end date
+    activity_df['actual_monitoring_end_date'] = (
+        activity_df[
+            ['min_monitoring_end_date', 'sx_resolution_date']
+        ].max(axis=1)
+    )
+    activity_df['actual_monitoring_end_date'] = (
+        activity_df[
+            ['actual_monitoring_end_date', 'max_monitoring_end_date']
+        ].min(axis=1)
+    )
+
+    # make a mask for activity days
+    activity_df['mask'] = (
+        (activity_df['ActivityDate'] >= activity_df['v1_date']) & 
+        (activity_df['ActivityDate'] <= activity_df['actual_monitoring_end_date'])
+    )
+
+    # filter days down
+    activity_df = activity_df[activity_df['mask']].copy()
 
     return activity_df
 
@@ -140,7 +161,7 @@ def compliance(activity_df, days_threshold=3):
     :param days_threshold: Days per week of compliance that are required.
     :return: A df of activity data with only compliant subjects included.
     """
-    threshold_proportion  = np.round((days_threshold/7), 4)
+    threshold_proportion  = np.round((days_threshold/7), 6)
 
     compliant = activity_df.groupby('record_id')['bool'].mean()
     compliant_subjects = compliant[compliant >= threshold_proportion].index
@@ -160,10 +181,16 @@ def wide_activity(
     :param vars_to_mean: A list of variables to generate means for. 
     :return: A Pandas df in wide format with the added mean columns.
     """
+    activity_df['day_num'] = (activity_df['ActivityDate'] - 
+                              activity_df['v1_date']).dt.days + 1
+
     wide_df = activity_df.pivot(
         index='record_id',
         columns='day_num',
-        values=activity_df.columns.drop(['record_id', 'day_num']).tolist()
+        values=activity_df.columns.drop(
+            ['record_id', 'day_num', 'v1_date', 'sx_resolution_date',
+             'min_monitoring_end_date', 'max_monitoring_end_date'
+             ]).tolist()
     )
 
     # fix naming

@@ -114,7 +114,8 @@ def fitbit_demog_weekly(
     min_monitoring_days=10,
     max_monitoring_days=28,
     days_minimum=3,
-    verbose=True
+    verbose=True,
+    demog_show=True
     ):
     """
     A function for processing all the demographic and fitbit data together. 
@@ -165,13 +166,13 @@ def fitbit_demog_weekly(
         data=demog_df,
         repeated_cols=demog_repeated_cols,
         interesting_cols=demog_interesting_cols,
-        show=True
+        show=demog_show
     )
       
     # set monitoring period
     activity_df = set_monitoring_period(
         activity_df=activity_df,
-        demog_df=demog_df,
+        demog_df=final_demog,
         min_days=min_monitoring_days,
         max_days=max_monitoring_days
     )
@@ -211,6 +212,6 @@ def combine(
     final = final.merge(final_blood, on='record_id', how='outer')
 
     if save_as_csv:
-        final.to_csv(path)
+        final.to_csv(path, index=False)
     
     return final

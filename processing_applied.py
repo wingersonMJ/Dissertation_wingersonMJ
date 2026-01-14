@@ -83,7 +83,7 @@ final_blood = blood_preprocessing(
     blood_data_path=blood_data_path,
     blood_cols=blood_cols,
     blood_labels=blood_labels,
-    blood_save=True,
+    blood_save=False,
     blood_show=False,
     bdnf1_path=bdnf1_path,
     bdnf2_path=bdnf2_path,
@@ -106,7 +106,8 @@ final_demog, final_activity, final_weekly = fitbit_demog_weekly(
     min_monitoring_days=min_monitoring_days,
     max_monitoring_days=max_monitoring_days,
     days_minimum=days_minimum,
-    verbose=True
+    verbose=True,
+    demog_show=False
 )
 
 ### combine datasets
