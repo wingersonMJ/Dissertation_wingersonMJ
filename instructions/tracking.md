@@ -1,14 +1,6 @@
-# Wingerson MJ - Dissertation Progress
+# Task tracking:
 
-This project will track my progress toward dissertation completion.  
-
-**Expected Defense:** 
-May - July, 2026
-
-
-## Task tracking:
-
-**Where am I at in the process and what tasks am I working on?**  
+**Where am I in the process and what tasks am I working on?**  
 
 #### Tracking of final study participants:
 | Task                                                          | Completed? |
@@ -59,22 +51,21 @@ May - July, 2026
 | ------------------------------------------------------------- | :--------: |
 | Use MRI (~10) and/or MSK (~25) and bike                       | Yes        |
 | Run with just these subjects? Or still wait to 1/31?          | Yes        |
-| How to address high values for sx_resolution time?            | Cut at 180 |
+| How to address high values for sx_resolution time?            | Cut at 180?|
 |     Minimum number of days for monitoring period: 10?         | Y          |
 |     Max days: either 28, 31, or ~75th pct of time_sx          | Y          |
 | Log transform                                                 | Y          |
-|     Maximum number of days for monitoring period: 28?         |            |
-|     Compliance threshold:                                     | Yes        |
-|          Based on avg days/week over variable monitoring pd.  | Yes        |
-|          What cut-off to use? 3/7 vs 4/7                      | 3/7        |
+| Compliance threshold:                                         | Yes        |
+|     Based on avg days/week over variable monitoring pd.       | Yes        |
+|     What cut-off to use? 3/7 vs 4/7                           | 3/7        |
 | RHSC 8990 (Doctoral Thesis): Listed as IP                     | Carly      |
 |     Summer 2023 (1 credit)                                    | Carly      |
 |     Summer 2024 (1 credit)                                    | Carly      |
 |     Spring 2024 (2 credit)                                    | Carly      |
 |     Summer 2026 (5 credit)                                    | Y          |
 | Confirm w/ David all coursework and dissertation credits work | Y          |
-| Check if Thesis Advisory Committee needs checked in UCDAcess  |            |
-| Check if Research Project Title needs checked in UCDAcess     |            |
+| Check if Thesis Advisory Committee needs checked in UCDAcess  | Carly      |
+| Check if Research Project Title needs checked in UCDAcess     | Carly      |
 | Check batch effects                                           |            |
 | Send out email to schedule Defense                            |            |
 
