@@ -119,3 +119,49 @@ final = combine(
     path=final_save_path,
     save_as_csv=True
 )
+
+### Check columns and data
+#########
+print(final['mvpa_mean'].notna().sum())
+print(final['doi_to_sxresolution'].notna().sum())
+
+rows_with_both = (
+    final[final['mvpa_mean'].notna() & 
+    final['sx_resolution_date'].notna()].shape[0])
+print(f"Rows with non-NaN mean_mvpa AND sx_time: {rows_with_both}")
+
+##########
+rows_with_both = (
+    final[final['mvpa_mean'].notna() & 
+    final['bdnf_con_v1'].notna()].shape[0])
+print(f"Rows with non-NaN mean_mvpa AND bdnf_con_v1: {rows_with_both}")
+
+rows_with_both = (
+    final[final['mvpa_mean'].notna() & 
+    final['bdnf_con_v2'].notna()].shape[0])
+print(f"Rows with non-NaN mean_mvpa AND bdnf_con_v2: {rows_with_both}")
+
+rows_with_both = (
+    final[final['mvpa_mean'].notna() & 
+    final['bdnf_con_v1'].notna() &
+    final['bdnf_con_v2'].notna()].shape[0])
+print(f"Rows with non-NaN mean_mvpa AND bdnf_con_v2&3: {rows_with_both}")
+
+###########
+rows_with_both = (
+    final[final['mvpa_mean'].notna() & 
+    final['promis_anx_total_v3'].notna()].shape[0])
+print(f"Rows with non-NaN mean_mvpa AND promis_anx_total_v3: {rows_with_both}")
+
+rows_with_both = (
+    final[final['mvpa_mean'].notna() & 
+    final['promis_dep_total_v3'].notna()].shape[0])
+print(f"Rows with non-NaN mean_mvpa AND promis_dep_total_v3: {rows_with_both}")
+
+rows_with_both = (
+    final[final['mvpa_mean'].notna() & 
+    final['psqi_global_score_v3'].notna()].shape[0])
+print(f"Rows with non-NaN mean_mvpa AND psqi_global_score_v3: {rows_with_both}")
+
+# missing time_sx
+print(final['sx_resolution_date'].isna().sum())
