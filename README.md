@@ -61,6 +61,7 @@ regression.
 **To investigate how MVPA affects psychosocial functioning in the two 
 months after symptom resolution.**  
 
+**Variables:**  
 - MVPA 
 - Visit 3 surveys
     - PROMIS scores
