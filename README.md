@@ -3,12 +3,12 @@
 **The following is a temporary placeholder while I analyize data and write 
 my results sections. I will update periodically with new findings!**
 
-
 ## Aim 1: 
 
 **To investigate  the optimal volume of moderate-to-vigorous physical 
 activity (MVPA) for post-concussion symptom resolution.**  
 
+**Variables:**  
 - MVPA
 - Time to symptom resolution
 - Potential covariates:
@@ -35,6 +35,7 @@ outcome and identify cut-point for MVPA to predict PSaC development.
 **To explore how Brain-Derived Neurotrophic Factor (BDNF) changes 
 throughout concussion symptom recovery in relation to exercise behavior.**  
 
+**Variables:**  
 - MVPA 
 - BDNF at visits 1 and 2
 - Potential covariates:
